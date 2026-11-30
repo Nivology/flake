@@ -2,6 +2,7 @@
 {
   settings = {
     tree-root-file = "flake.nix";
+    excludes = [ ".tack/default.nix" ];
 
     formatter = {
       deadnix = {
