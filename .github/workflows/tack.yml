@@ -60,18 +60,16 @@ jobs:
           echo "EOF"
         } >> "${GITHUB_OUTPUT}"
 
-    - name: "Update pins and resolver"
-      run: |
-        nix run nixpkgs#tack -- update
-        nix run nixpkgs#tack -- init --resolver
+    - name: "Update pins"
+      run: nix run nixpkgs#tack -- update
 
     - name: "Check for diffs"
       id: check
       run: |
-        if git diff --quiet; then
-          echo "changed=false" >> "${GITHUB_OUTPUT}"
-        else
+        if [[ -n "$(git status --porcelain)" ]]; then
           echo "changed=true" >> "${GITHUB_OUTPUT}"
+        else
+          echo "changed=false" >> "${GITHUB_OUTPUT}"
         fi
 
     - name: "Upload changes"
@@ -246,8 +244,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
         BASE: ${{ github.ref_name }}
-        ASSIGNEE: ${{ github.repository_owner }}
-        TITLE: "tack: update-inputs"
+        TITLE: "tack: update inputs"
         BRANCH: tack/update-inputs
       run: |
         STATE=$(gh pr view "${BRANCH}" --json state --jq .state 2>/dev/null || true)
@@ -297,14 +294,12 @@ jobs:
           gh pr edit "${BRANCH}" \
             --title "${TITLE}" \
             --body-file "${RUNNER_TEMP}/pr-body.md" \
-            --add-label "CI/CD" --add-label "inputs" \
-            --add-assignee "${ASSIGNEE}"
+            --add-label "CI/CD" --add-label "inputs"
         else
           gh pr create \
             --head "${BRANCH}" \
             --base "${BASE}" \
             --title "${TITLE}" \
             --body-file "${RUNNER_TEMP}/pr-body.md" \
-            --label "CI/CD" --label "inputs" \
-            --assignee "${ASSIGNEE}"
+            --label "CI/CD" --label "inputs"
         fi
