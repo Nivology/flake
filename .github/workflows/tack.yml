@@ -60,10 +60,8 @@ jobs:
           echo "EOF"
         } >> "${GITHUB_OUTPUT}"
 
-    - name: "Update pins and resolver"
-      run: |
-        nix run nixpkgs#tack -- update
-        nix run nixpkgs#tack -- init --resolver
+    - name: "Update pins"
+      run: nix run nixpkgs#tack -- update
 
     - name: "Check for diffs"
       id: check
