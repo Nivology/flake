@@ -66,10 +66,10 @@ jobs:
     - name: "Check for diffs"
       id: check
       run: |
-        if git diff --quiet; then
-          echo "changed=false" >> "${GITHUB_OUTPUT}"
-        else
+        if [[ -n "$(git status --porcelain)" ]]; then
           echo "changed=true" >> "${GITHUB_OUTPUT}"
+        else
+          echo "changed=false" >> "${GITHUB_OUTPUT}"
         fi
 
     - name: "Upload changes"
