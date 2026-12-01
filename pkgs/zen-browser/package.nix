@@ -1,9 +1,9 @@
 {
   lib,
   wrapFirefox,
-  zen-browser-unwrapped,
+  zen-browser,
 }:
-wrapFirefox zen-browser-unwrapped {
+wrapFirefox zen-browser.zen-browser-unwrapped {
   pname = "zen-browser";
 
   extraPolicies = import ./policies.nix // {

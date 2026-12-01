@@ -43,6 +43,7 @@
           description = "A template for ${language}";
         }) (builtins.readDir ./templates);
       };
+
       perSystem =
         { inputs', pkgs, ... }:
         let
@@ -52,7 +53,7 @@
           legacyPackages = pkgs';
 
           packages = lib.packagesFromDirectoryRecursive {
-            callPackage = pkgs'.newScope inputs'.zen-browser;
+            callPackage = pkgs'.newScope inputs';
             directory = ./pkgs;
           };
 
