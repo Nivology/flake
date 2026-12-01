@@ -1,5 +1,4 @@
 {
-  inputs,
   config,
   lib,
   ...
@@ -10,8 +9,6 @@ let
   inherit (config.services) qbittorrent;
 in
 {
-  imports = [ inputs.preservation.nixosModules.default ];
-
   preservation.preserveAt."/persist" = {
     commonMountOptions = [
       "x-gvfs-hide"
