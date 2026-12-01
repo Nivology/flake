@@ -12,21 +12,19 @@
 }:
 mkShellNoCC {
   name = "typst";
-
-  packages = builtins.attrValues {
-    inherit
-      # keep-sorted start
-
-      nil
-      tack
-      tinymist
-      websocat
-
-      # keep-sorted end
-      ;
-  };
-
   strictDeps = true;
+
+  packages = [
+    # keep-sorted start
+
+    nil
+    tack
+    tinymist
+    websocat
+
+    # keep-sorted end
+  ];
+
   nativeBuildInputs = [
     (typst.withPackages (_: builtins.attrValues { }))
   ];
