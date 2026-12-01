@@ -109,6 +109,17 @@ in
         group = "users";
         mode = "0600";
       };
+
+      /*
+        This will be here until nh can read tokens from nix.conf:
+        https://github.com/nix-community/nh/issues/720
+      */
+      "github-token" = {
+        content = config.sops.placeholder."access-tokens/github";
+        owner = "mimikyu";
+        group = "users";
+        mode = "0600";
+      };
     };
   };
 }
