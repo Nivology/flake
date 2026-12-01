@@ -9,6 +9,7 @@ in
   };
 
   system.nixos-init.enable = true;
+  services.userborn.enable = true;
 
   /*
     system.etc.overlay doesn't create /etc/NIXOS file

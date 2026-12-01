@@ -67,7 +67,7 @@ in
               mode = "0600";
             };
           }
-        ) (builtins.attrNames config.modules.users)
+        ) (builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser or false) config.users.users))
       )
     );
 
