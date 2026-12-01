@@ -13,7 +13,7 @@ def __pure_cwd []: nothing -> string {
   $"(ansi blue)($path)(ansi reset)"
 }
 
-def __pure_git_status []: nothing -> string {
+def __pure_git []: nothing -> string {
   let branch: string = (
     do -i { git branch --show-current }
     | complete
@@ -96,13 +96,12 @@ def __pure_indicator [symbol: string]: nothing -> string {
 
 export-env {
   $env.PROMPT_COMMAND = {||
-    let ssh: string = (__pure_ssh)
-    let cwd: string = (__pure_cwd)
-    let git: string = (__pure_git_status)
-    let top: string = [$ssh, $cwd, $git] | str join (char space) | str trim
-
-    let nix: string = (__pure_nix_shell)
-    let bottom: string = $nix
+    let top: string = [
+      (__pure_ssh)
+      (__pure_cwd)
+      (__pure_git)
+    ] | str join (char space) | str trim
+    let bottom: string = (__pure_nix_shell)
 
     [$top, $bottom] | str join (char newline)
   }
@@ -111,7 +110,7 @@ export-env {
     let time: string = (__pure_current_time)
     let duration: string = (__pure_command_duration)
 
-    [$time, $duration] | str join (char space)
+    [$time, $duration] | str join (char space) | str trim
   }
 
   $env.PROMPT_INDICATOR = $env.PROMPT_INDICATOR_VI_INSERT

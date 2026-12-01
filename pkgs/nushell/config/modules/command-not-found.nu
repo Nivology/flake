@@ -1,4 +1,4 @@
-export def --wrapped main [command: string, ...args: string]: nothing -> record<stdout: string, stderr: string, exit_code: int> {
+export def --wrapped main [command: string, ...args: string]: nothing -> oneof<string, nothing> {
   if ($command | is-empty) { exit 1 }
 
   let dbPath: path = "@dbPath@"
