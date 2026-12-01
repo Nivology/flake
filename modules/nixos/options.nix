@@ -42,32 +42,14 @@ let
       };
     };
   };
-
-  sopsModule = lib.types.submodule {
-    options = {
-      enable = lib.mkEnableOption "sops-nix integration";
-    };
-  };
-
-  servicesModule = lib.types.submodule {
-    options = {
-      sops = lib.mkOption {
-        description = "SOPS-Nix configuration";
-        type = sopsModule;
-      };
-    };
-  };
 in
 {
-  options.modules = {
-    users = lib.mkOption {
+  options = {
+    modules.users = lib.mkOption {
       description = "Users to create on this host";
       type = lib.types.attrsOf usersModule;
     };
 
-    services = lib.mkOption {
-      description = "System-wide service configuration";
-      type = servicesModule;
-    };
+    sops.enable = lib.mkEnableOption "sops-nix integration";
   };
 }

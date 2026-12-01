@@ -1,12 +1,8 @@
-{ osConfig, config, ... }:
-let
-  inherit (osConfig.services) openssh;
-in
-{
+{ osConfig, config, ... }: {
   files.".ssh/id_ed25519".source = osConfig.sops.secrets."${config.user}/ssh_key".path;
 
   files.".ssh/config" = {
-    inherit (openssh) enable;
+    inherit (osConfig.services.openssh) enable;
 
     text = /* ssh_config */ ''
       Host *

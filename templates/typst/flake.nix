@@ -1,15 +1,13 @@
 {
   outputs =
-    args:
+    { upstream, ... }:
     let
-      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
-      inherit (inputs.nixpkgs) lib;
+      inherit (import "${upstream}/.tack") nixpkgs;
+      inherit (nixpkgs) lib;
 
       forAllSystems =
         apply:
-        lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
-          system: apply inputs.nixpkgs.legacyPackages.${system}
-        );
+        lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: apply nixpkgs.legacyPackages.${system});
     in
     {
       devShells = forAllSystems (pkgs: {
@@ -20,4 +18,9 @@
         pkgs: pkgs.treefmt.withConfig (import ./treefmt.nix { inherit pkgs lib; })
       );
     };
+
+  inputs.upstream = {
+    url = "github:Nivology/flake";
+    flake = false;
+  };
 }

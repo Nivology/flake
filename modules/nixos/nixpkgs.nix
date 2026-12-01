@@ -1,3 +1,3 @@
-{ self', ... }: {
-  nixpkgs.pkgs = self'.legacyPackages;
+{ self, config, ... }: {
+  nixpkgs.pkgs = self.legacyPackages.${config.nixpkgs.hostPlatform.system};
 }

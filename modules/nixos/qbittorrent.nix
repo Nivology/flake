@@ -29,10 +29,10 @@ in
           AlternativeGlobalUPSpeedLimit = 3000;
           MaxActiveCheckingTorrents = 10;
           QueueingSystemEnabled = false;
-          DefaultSavePath = "${profileDir}/qBittorrent/Torrents/Complete";
-          TempPath = "${profileDir}/qBittorrent/Torrents/Incomplete";
-          FinishedTorrentExportDirectory = "${profileDir}/qBittorrent/.torrents/Complete";
-          TorrentExportDirectory = "${profileDir}/qBittorrent/.torrents/Incomplete";
+          DefaultSavePath = profileDir + "/qBittorrent/Torrents/Complete";
+          TempPath = profileDir + "/qBittorrent/Torrents/Incomplete";
+          FinishedTorrentExportDirectory = profileDir + "/qBittorrent/.torrents/Complete";
+          TorrentExportDirectory = profileDir + "/qBittorrent/.torrents/Incomplete";
           TempPathEnabled = true;
           LSDEnabled = false;
           BTProtocol = "TCP";
@@ -49,7 +49,7 @@ in
 
         WebUI = {
           AlternativeUIEnabled = true;
-          RootFolder = "${pkgs.vuetorrent}/share/vuetorrent";
+          RootFolder = pkgs.vuetorrent + "/share/vuetorrent";
           AuthSubnetWhitelistEnabled = true;
           AuthSubnetWhitelist = "192.168.0.0/24";
           LocalHostAuth = false;

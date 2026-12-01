@@ -6,33 +6,27 @@
   ...
 }:
 let
-  inherit (config.modules.services) sops;
-  inherit (config.modules) users;
-  inherit (config.networking) hostName;
   inherit (config.services) openssh;
   inherit (config.system) etc;
-  inherit (config) preservation;
 in
 {
-  imports = [ inputs.sops-nix.nixosModules.sops ];
-
   sops = {
     age.keyFile = "/var/lib/sops-nix/key.txt";
-    defaultSopsFile = "${inputs.secrets}/sops/hosts/common.yaml";
+    defaultSopsFile = inputs.secrets + "/sops/hosts/common.yaml";
     validateSopsFiles = true;
 
-    secrets = lib.mkIf sops.enable (
+    secrets = lib.mkIf config.sops.enable (
       {
         "access-tokens/github" = { };
       }
       // lib.optionalAttrs openssh.enable {
         "ssh_key" = {
-          sopsFile = "${inputs.secrets}/sops/hosts/${hostName}.yaml";
+          sopsFile = inputs.secrets + "/sops/hosts/${config.networking.hostName}.yaml";
           mode = "0600";
           path = lib.mkIf (etc.overlay.enable -> etc.overlay.mutable) "/etc/ssh/ssh_host_ed25519_key";
         };
       }
-      // lib.optionalAttrs preservation.enable {
+      // lib.optionalAttrs config.preservation.enable {
         "rclone/password" = { };
         "restic/password" = { };
       }
@@ -40,7 +34,7 @@ in
         map (
           username:
           let
-            sopsFile = "${inputs.secrets}/sops/users/${username}.yaml";
+            sopsFile = inputs.secrets + "/sops/users/${username}.yaml";
           in
           {
             "${username}/password" = {
@@ -73,7 +67,7 @@ in
               mode = "0600";
             };
           }
-        ) (builtins.attrNames users)
+        ) (builtins.attrNames config.modules.users)
       )
     );
 
@@ -92,7 +86,7 @@ in
         mode = "0440";
       };
 
-      "restic-rclone.ini".content = lib.mkIf preservation.enable (
+      "restic-rclone.ini".content = lib.mkIf config.preservation.enable (
         lib.generators.toINI { } {
           mega = {
             type = "mega";
@@ -108,6 +102,17 @@ in
           protocol = "kitty";
           bitrate = 320;
         };
+        owner = "mimikyu";
+        group = "users";
+        mode = "0600";
+      };
+
+      /*
+        This will be here until nh can read tokens from nix.conf:
+        https://github.com/nix-community/nh/issues/720
+      */
+      "github-token" = {
+        content = config.sops.placeholder."access-tokens/github";
         owner = "mimikyu";
         group = "users";
         mode = "0600";

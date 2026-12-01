@@ -1,14 +1,9 @@
-{ config, lib, ... }:
-let
-  inherit (config.modules.services) sops;
-  inherit (config.sops) secrets;
-in
-{
+{ config, lib, ... }: {
   services.openssh = {
-    generateHostKeys = !sops.enable;
-    hostKeys = lib.optionals sops.enable [
+    generateHostKeys = !config.sops.enable;
+    hostKeys = lib.optionals config.sops.enable [
       {
-        path = secrets."ssh_key".path;
+        path = config.sops.secrets."ssh_key".path;
         type = "ed25519";
       }
     ];

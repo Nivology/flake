@@ -1,19 +1,13 @@
 {
-  inputs,
-  self',
   self,
   config,
   lib,
   ...
 }:
 let
-  inherit (config.modules.services) sops;
   inherit (config.modules) users;
-  inherit (config.sops) secrets;
 in
 {
-  imports = [ inputs.hjem.nixosModules.default ];
-
   services.userborn.enable = true;
 
   users.mutableUsers = false;
@@ -22,8 +16,8 @@ in
       isNormalUser = true;
       inherit (user) shell description extraGroups;
 
-      initialPassword = lib.mkIf (!sops.enable) "nixos";
-      hashedPasswordFile = lib.mkIf sops.enable secrets."${username}/password".path;
+      initialPassword = lib.mkIf (!config.sops.enable) "nixos";
+      hashedPasswordFile = lib.mkIf config.sops.enable config.sops.secrets."${username}/password".path;
 
       openssh = { inherit (user) authorizedKeys; };
     }) users)
@@ -36,7 +30,6 @@ in
   }) users;
 
   hjem = {
-    specialArgs = { inherit self'; };
     extraModules = [ self.hjemModules.default ];
     clobberByDefault = true;
   };

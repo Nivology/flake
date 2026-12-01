@@ -1,0 +1,6 @@
+# nix build out links
+/result*
+
+# Template inputs are meant to be bound to the main
+# flake's so there's no need to carry a lock around
+/templates/**/flake.lock
