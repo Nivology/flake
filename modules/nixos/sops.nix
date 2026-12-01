@@ -6,16 +6,13 @@
   ...
 }:
 let
-  inherit (config.modules) users;
-  inherit (config.networking) hostName;
   inherit (config.services) openssh;
   inherit (config.system) etc;
-  inherit (config) preservation;
 in
 {
   sops = {
     age.keyFile = "/var/lib/sops-nix/key.txt";
-    defaultSopsFile = "${inputs.secrets}/sops/hosts/common.yaml";
+    defaultSopsFile = inputs.secrets + "/sops/hosts/common.yaml";
     validateSopsFiles = true;
 
     secrets = lib.mkIf config.sops.enable (
@@ -24,12 +21,12 @@ in
       }
       // lib.optionalAttrs openssh.enable {
         "ssh_key" = {
-          sopsFile = "${inputs.secrets}/sops/hosts/${hostName}.yaml";
+          sopsFile = inputs.secrets + "/sops/hosts/${config.networking.hostName}.yaml";
           mode = "0600";
           path = lib.mkIf (etc.overlay.enable -> etc.overlay.mutable) "/etc/ssh/ssh_host_ed25519_key";
         };
       }
-      // lib.optionalAttrs preservation.enable {
+      // lib.optionalAttrs config.preservation.enable {
         "rclone/password" = { };
         "restic/password" = { };
       }
@@ -37,7 +34,7 @@ in
         map (
           username:
           let
-            sopsFile = "${inputs.secrets}/sops/users/${username}.yaml";
+            sopsFile = inputs.secrets + "/sops/users/${username}.yaml";
           in
           {
             "${username}/password" = {
@@ -70,7 +67,7 @@ in
               mode = "0600";
             };
           }
-        ) (builtins.attrNames users)
+        ) (builtins.attrNames config.modules.users)
       )
     );
 
@@ -89,7 +86,7 @@ in
         mode = "0440";
       };
 
-      "restic-rclone.ini".content = lib.mkIf preservation.enable (
+      "restic-rclone.ini".content = lib.mkIf config.preservation.enable (
         lib.generators.toINI { } {
           mega = {
             type = "mega";

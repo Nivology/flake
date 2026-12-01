@@ -1,10 +1,5 @@
-{
-  config,
-  lib,
-  ...
-}:
+{ config, lib, ... }:
 let
-  inherit (config.networking.wireless) iwd;
   inherit (config.services) qbittorrent;
 in
 {
@@ -23,10 +18,10 @@ in
       "/var/lib/systemd/rfkill"
       "/var/log"
     ]
-    ++ lib.optionals iwd.enable [ "/var/lib/iwd" ]
+    ++ lib.optionals config.networking.wireless.iwd.enable [ "/var/lib/iwd" ]
     ++ lib.optionals qbittorrent.enable [
       {
-        directory = "${qbittorrent.profileDir}/qBittorrent";
+        directory = qbittorrent.profileDir + "/qBittorrent";
         inherit (qbittorrent) user group;
       }
     ];

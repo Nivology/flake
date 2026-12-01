@@ -17,7 +17,7 @@
         general.numlock = true;
 
         session.sessions_dirs = [
-          "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+          (config.services.displayManager.sessionData.desktops + "/share/wayland-sessions")
         ];
 
         remember = {

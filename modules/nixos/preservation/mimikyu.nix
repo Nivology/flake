@@ -1,8 +1,4 @@
-{ config, lib, ... }:
-let
-  inherit (config.services) oo7;
-in
-{
+{ config, lib, ... }: {
   preservation.preserveAt."/persist".users.mimikyu = {
     commonMountOptions = [
       "x-gdu.hide"
@@ -16,6 +12,7 @@ in
       ".cache/myx"
       ".cache/neomutt"
       ".cache/nix"
+      ".cache/tack"
       ".config/legcord"
       ".config/zen"
       ".local/share/nushell"
@@ -31,7 +28,7 @@ in
 
       # keep-sorted end
     ]
-    ++ lib.optionals oo7.enable [
+    ++ lib.optionals config.services.oo7.enable [
       {
         directory = ".local/share/keyrings";
         mode = "0700";

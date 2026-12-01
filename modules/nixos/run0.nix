@@ -1,14 +1,10 @@
-{ config, ... }:
-let
-  inherit (config.security) run0;
-in
-{
+{ config, ... }: {
   security = {
     run0 = {
       enableSudoAlias = true;
       wheelNeedsPassword = false;
     };
 
-    sudo.enable = !run0.enable;
+    sudo.enable = !config.security.run0.enable;
   };
 }

@@ -6,28 +6,27 @@
   ...
 }:
 let
-  inherit (osConfig.programs) git;
-  sshKey = osConfig.sops.secrets."${config.user}/ssh_key".path;
+  signingkey = osConfig.sops.secrets."${config.user}/ssh_key".path;
 in
 {
   xdg.config.files."git/config" = {
-    inherit (git) enable;
+    inherit (osConfig.programs.git) enable;
 
     generator = lib.generators.toGitINI;
     value = {
       user = {
         name = "Felipe Duarte";
         email = "felipesdrs@hotmail.com";
-        signingkey = sshKey;
+        inherit signingkey;
       };
 
       gpg = {
         format = "ssh";
-        ssh.defaultKeyCommand = "${lib.getExe' pkgs.openssh "ssh-keygen"} -y -f ${sshKey}";
+        ssh.defaultKeyCommand = "${lib.getExe' pkgs.openssh "ssh-keygen"} -y -f ${signingkey}";
       };
 
       core = {
-        sshCommand = "${lib.getExe pkgs.openssh} -i ${sshKey}";
+        sshCommand = "${lib.getExe pkgs.openssh} -i ${signingkey}";
         compression = 9;
         whitespace = "error";
       };

@@ -1,5 +1,4 @@
-{ config, lib, ... }:
-{
+{ config, lib, ... }: {
   services.openssh = {
     generateHostKeys = !config.sops.enable;
     hostKeys = lib.optionals config.sops.enable [

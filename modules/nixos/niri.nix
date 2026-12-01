@@ -1,8 +1,4 @@
-{ config, ... }:
-let
-  inherit (config.programs) niri;
-in
-{
+{ config, ... }: {
   programs.niri.useNautilus = false;
-  xdg.portal.xdgOpenUsePortal = niri.enable;
+  xdg.portal.xdgOpenUsePortal = config.programs.niri.enable;
 }

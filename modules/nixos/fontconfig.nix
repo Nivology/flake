@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   fonts = {
     enableDefaultPackages = false;
     packages = builtins.attrValues {

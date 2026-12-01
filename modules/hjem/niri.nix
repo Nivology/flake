@@ -5,13 +5,9 @@
   lib,
   ...
 }:
-let
-  inherit (self'.packages) zen-browser;
-  inherit (osConfig.programs) niri;
-in
 {
   xdg.config.files."niri/config.kdl" = {
-    inherit (niri) enable;
+    inherit (osConfig.programs.niri) enable;
 
     source = pkgs.writeTextFile {
       name = "niri-config.kdl";
@@ -116,7 +112,7 @@ in
           // General use binds
           Menu repeat=false { spawn "${lib.getExe' pkgs.tofi "tofi-drun"}"; }
           Mod+T repeat=false { spawn "${lib.getExe pkgs.ghostty}" "+new-window"; }
-          Mod+F repeat=false { spawn "${lib.getExe zen-browser}"; }
+          Mod+F repeat=false { spawn "${lib.getExe self'.packages.zen-browser}"; }
 
           Mod+Shift+Delete { quit; }
           Mod+Q { close-window; }

@@ -5,24 +5,30 @@
   ...
 }:
 let
-  inherit (config.networking) hostName;
-  inherit (config.services) qbittorrent;
-  inherit (config) preservation;
+  snapshotDir = "/persist/.snapshot";
+  command =
+    action:
+    toString [
+      (lib.getExe pkgs.btrfs-progs)
+      "subvolume"
+      action
+      snapshotDir
+    ];
 in
 {
-  services.restic.backups.impermanence = lib.mkIf preservation.enable {
+  services.restic.backups.impermanence = lib.mkIf config.preservation.enable {
     initialize = true;
     inhibitsSleep = true;
 
-    repository = "rclone:mega:restic/${hostName}";
+    repository = "rclone:mega:restic/" + config.networking.hostName;
     passwordFile = config.sops.secrets."restic/password".path;
     rcloneConfigFile = config.sops.templates."restic-rclone.ini".path;
 
-    paths = [ "/persist/.snapshot" ];
-    exclude = lib.optionals qbittorrent.enable [ "qBittorrent/Torrents" ];
+    paths = [ snapshotDir ];
+    exclude = lib.optionals config.services.qbittorrent.enable [ "qBittorrent/Torrents" ];
 
-    backupPrepareCommand = "${lib.getExe pkgs.btrfs-progs} subvolume snapshot -r /persist /persist/.snapshot";
-    backupCleanupCommand = "${lib.getExe pkgs.btrfs-progs} subvolume delete /persist/.snapshot";
+    backupPrepareCommand = command "snapshot -r";
+    backupCleanupCommand = command "delete";
 
     timerConfig = {
       OnCalendar = "daily";

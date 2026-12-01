@@ -26,5 +26,5 @@ in
     }
   '';
 
-  xdg.config.files."direnv/lib/nix-direnv.sh".source = "${pkgs.nix-direnv}/share/nix-direnv/direnvrc";
+  xdg.config.files."direnv/lib/nix-direnv.sh".source = pkgs.nix-direnv + "/share/nix-direnv/direnvrc";
 }
