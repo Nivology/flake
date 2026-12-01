@@ -1,7 +1,7 @@
 {
   "$declared": {
     "adios-flake": "github:Mic92/adios-flake",
-    "disko": "github:nix-community/disko/latest",
+    "disko": "github:nix-community/disko",
     "hjem": "github:feel-co/hjem",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "preservation": "github:nix-community/preservation",
@@ -21,9 +21,10 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "de5708739256238fb912c62f03988815db89ec9a",
-    "narHash": "sha256-CNzzBsRhq7gg4BMBuTDObiWDH/rFYHEuDRVOwCcwXw4=",
-    "lastModified": 1768920986
+    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+    "lastModified": 1796026689,
+    "public": true
   },
   "hjem": {
     "type": "github",
