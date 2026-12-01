@@ -6,7 +6,6 @@
   ...
 }:
 let
-  inherit (config.modules.services) sops;
   inherit (config.modules) users;
   inherit (config.networking) hostName;
   inherit (config.services) openssh;
@@ -19,7 +18,7 @@ in
     defaultSopsFile = "${inputs.secrets}/sops/hosts/common.yaml";
     validateSopsFiles = true;
 
-    secrets = lib.mkIf sops.enable (
+    secrets = lib.mkIf config.sops.enable (
       {
         "access-tokens/github" = { };
       }

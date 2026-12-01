@@ -7,7 +7,6 @@
 let
   inherit (config.networking) hostName;
   inherit (config.services) qbittorrent;
-  inherit (config.sops) secrets templates;
   inherit (config) preservation;
 in
 {
@@ -16,8 +15,8 @@ in
     inhibitsSleep = true;
 
     repository = "rclone:mega:restic/${hostName}";
-    passwordFile = secrets."restic/password".path;
-    rcloneConfigFile = templates."restic-rclone.ini".path;
+    passwordFile = config.sops.secrets."restic/password".path;
+    rcloneConfigFile = config.sops.templates."restic-rclone.ini".path;
 
     paths = [ "/persist/.snapshot" ];
     exclude = lib.optionals qbittorrent.enable [ "qBittorrent/Torrents" ];

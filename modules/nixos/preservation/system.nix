@@ -4,7 +4,6 @@
   ...
 }:
 let
-  inherit (config.modules.services) sops;
   inherit (config.networking.wireless) iwd;
   inherit (config.services) qbittorrent;
 in
@@ -32,7 +31,7 @@ in
       }
     ];
 
-    files = lib.optionals sops.enable [
+    files = lib.optionals config.sops.enable [
       {
         file = config.sops.age.keyFile;
         inInitrd = true;

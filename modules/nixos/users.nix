@@ -1,14 +1,11 @@
 {
-  self',
   self,
   config,
   lib,
   ...
 }:
 let
-  inherit (config.modules.services) sops;
   inherit (config.modules) users;
-  inherit (config.sops) secrets;
 in
 {
   services.userborn.enable = true;
@@ -19,8 +16,8 @@ in
       isNormalUser = true;
       inherit (user) shell description extraGroups;
 
-      initialPassword = lib.mkIf (!sops.enable) "nixos";
-      hashedPasswordFile = lib.mkIf sops.enable secrets."${username}/password".path;
+      initialPassword = lib.mkIf (!config.sops.enable) "nixos";
+      hashedPasswordFile = lib.mkIf config.sops.enable config.sops.secrets."${username}/password".path;
 
       openssh = { inherit (user) authorizedKeys; };
     }) users)
