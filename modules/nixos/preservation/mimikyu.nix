@@ -34,5 +34,14 @@
         mode = "0700";
       }
     ];
+
+    files = lib.optionals config.security.nix-secrets.enable [
+      {
+        file = config.xdg.data.directory + "/age/keys.txt";
+        inInitrd = true;
+        configureParent = true;
+        parent.mode = "0700";
+      }
+    ];
   };
 }

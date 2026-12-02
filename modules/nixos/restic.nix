@@ -21,8 +21,8 @@ in
     inhibitsSleep = true;
 
     repository = "rclone:mega:restic/" + config.networking.hostName;
-    passwordFile = config.sops.secrets."restic/password".path;
-    rcloneConfigFile = config.sops.templates."restic-rclone.ini".path;
+    passwordFile = config.secrets."restic/password".path;
+    rcloneConfigFile = config.templates."restic-rclone.ini".path;
 
     paths = [ snapshotDir ];
     exclude = lib.optionals config.services.qbittorrent.enable [ "qBittorrent/Torrents" ];

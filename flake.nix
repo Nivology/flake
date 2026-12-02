@@ -25,11 +25,19 @@
 
         nixosModules.default = moduleWithSystem (
           { self', ... }: _: {
-            _module.args = { inherit inputs self self'; };
+            _module.args = {
+              inherit
+                inputs
+                self
+                self'
+                treeOf
+                ;
+            };
             imports = treeOf "modules/nixos" ++ [
               inputs.disko.nixosModules.default
               inputs.hjem.nixosModules.default
               inputs.preservation.nixosModules.default
+              inputs.secrets.nixosModules.default
               inputs.sops-nix.nixosModules.default
             ];
           }
@@ -37,8 +45,10 @@
 
         hjemModules.default = moduleWithSystem (
           { self', ... }: { pkgs, ... }: {
-            _module.args = { inherit self' pkgs; };
-            imports = treeOf "modules/hjem";
+            _module.args = { inherit inputs self' pkgs; };
+            imports = treeOf "modules/hjem" ++ [
+              inputs.secrets.hjemModules.default
+            ];
           }
         );
 

@@ -1,9 +1,9 @@
 { config, lib, ... }: {
   services.openssh = {
-    generateHostKeys = !config.sops.enable;
-    hostKeys = lib.optionals config.sops.enable [
+    generateHostKeys = !config.security.nix-secrets.enable;
+    hostKeys = lib.optionals config.security.nix-secrets.enable [
       {
-        path = config.sops.secrets."ssh_key".path;
+        path = config.secrets."ssh-key".path;
         type = "ed25519";
       }
     ];

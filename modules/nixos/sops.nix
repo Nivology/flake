@@ -1,7 +1,6 @@
 {
   inputs,
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -13,7 +12,7 @@ in
   sops = {
     age.keyFile = "/var/lib/sops-nix/key.txt";
     defaultSopsFile = inputs.secrets + "/sops/hosts/common.yaml";
-    validateSopsFiles = true;
+    validateSopsFiles = false;
 
     secrets = lib.mkIf config.sops.enable (
       {
@@ -72,51 +71,17 @@ in
     );
 
     templates = {
-      "nix-tokens.conf" = {
-        file =
-          (pkgs.formats.nixConf {
-            inherit (config.nix) package;
-            inherit (config.nix.package.out) version;
-          }).generate
-            "nix-tokens.conf"
-            {
-              extra-access-tokens = "github.com=${config.sops.placeholder."access-tokens/github"}";
-            };
-        group = "wheel";
-        mode = "0440";
-      };
-
-      "restic-rclone.ini".content = lib.mkIf config.preservation.enable (
-        lib.generators.toINI { } {
-          mega = {
-            type = "mega";
-            user = "felipesdrs@hotmail.com";
-            pass = config.sops.placeholder."rclone/password";
-          };
-        }
-      );
-
-      "myx-config.toml" = {
-        file = (pkgs.formats.toml { }).generate "myx-config.toml" {
-          client_id = config.sops.placeholder."mimikyu/spotify/client_id";
-          protocol = "kitty";
-          bitrate = 320;
-        };
-        owner = "mimikyu";
-        group = "users";
-        mode = "0600";
-      };
 
       /*
         This will be here until nh can read tokens from nix.conf:
         https://github.com/nix-community/nh/issues/720
       */
-      "github-token" = {
-        content = config.sops.placeholder."access-tokens/github";
-        owner = "mimikyu";
-        group = "users";
-        mode = "0600";
-      };
+      # "github-token" = {
+      #   content = config.sops.placeholder."access-tokens/github";
+      #   owner = "mimikyu";
+      #   group = "users";
+      #   mode = "0600";
+      # };
     };
   };
 }

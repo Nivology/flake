@@ -5,7 +5,7 @@
     "hjem": "github:feel-co/hjem",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "preservation": "github:nix-community/preservation",
-    "secrets": "github:Nivology/secrets",
+    "secrets": "github:Nivology/secrets/nix-secrets",
     "sops-nix": "github:Mic92/sops-nix",
     "zen-browser": "github:youwen5/zen-browser-flake"
   },
@@ -54,9 +54,9 @@
     "type": "github",
     "owner": "Nivology",
     "repo": "secrets",
-    "rev": "cbf0f299efc35aca2cb13680f1cb3b5635402617",
-    "narHash": "sha256-WvSaY+eltnbds7PNGiaAJ02yhk03oZck3VYnwD0PFgE=",
-    "lastModified": 1794672193
+    "rev": "8d4b579af29f69fd6de6964d162ba57d95100a5d",
+    "narHash": "sha256-7NBlh5ayDMas0khrsxYdTlWfHoo5gfYBnK9osCvm/bw=",
+    "lastModified": 1796255717
   },
   "sops-nix": {
     "type": "github",
