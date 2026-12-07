@@ -18,17 +18,24 @@
 ## Directory Structure Reference
 - [`.tack`](/.tack): Input pinning using [tack](#module-dependencies).
 - [`hosts/`](/hosts): Exposed as `nixosConfigurations` in the flake.
-  - `<hostname>/`
-    - [`default.nix`](/hosts/ghost/default.nix): `<hostname>`'s entrypoint. Every optionally enabled NixOS module is enabled here.
+  - `<hostname>/`: `<hostname>`'s entrypoint. 
+    - [`default.nix`](/hosts/ghost/default.nix): Every optionally enabled NixOS module is enabled here.
     - [`disko.nix`](/hosts/ghost/disko.nix): Declarative disk formatting powered by [disko](#module-dependencies).
+    - [`users.nix`](/hosts/ghost/users.nix): Every user that exists in this host is declared here.
+    - [`secrets.nix`](/hosts/ghost/secrets.nix): Host-specific secret definitions via [sops-nix](#module-dependencies).
     - `...`
 - [`users/`](/users)
-  - [`<username>.nix`](/users/mimikyu.nix): `<username>`'s entrypoint. Only used to define installed packages that are not currently in a [hjem](#module-dependencies) module.
+  - `<username>/`: `<username>`'s entrypoint.
+    - [`default.nix`](/users/mimikyu/default.nix): Used to install packages that are not currently in a [hjem](#module-dependencies) module.
+    - [`secrets.nix`](/users/mimikyu/secrets.nix): Links user-specific secrets declared in [`/modules/nixos/secrets/<username>`](/modules/nixos/secrets/mimikyu) in-place with [hjem](#module-dependencies).
+    - [`programs/`](/users/mimikyu/programs): User-specific program settings.
+    - `...`
 - [`modules/`](/modules): Every module that defines something in some module system lies here.
   - [`hjem/`](/modules/hjem): Modules that use [hjem](#module-dependencies) for `$HOME` management. Exposed as `nixosModules.default` in the flake.
   - [`nixos/`](/modules/nixos): Modules from the NixOS module system. Exposed as `hjemModules.default` in the flake.
     - [`preservation/`](/modules/nixos/preservation): System state persistence using [preservation](#module-dependencies).
-    - [`sops.nix`](/modules/nixos/sops.nix): Declarative secret management with [sops-nix](#module-dependencies).
+    - [`secrets/`](/modules/nixos/secrets): Declarative secret management for host-agnostic and user-specific secrets with [sops-nix](#module-dependencies).
+    - [`systemd/`](/modules/nixos/systemd): Every systemd-related change. For organizational purposes.
     - `...`
 - [`pkgs/`](/pkgs): Portable standalone wrapped packages, callable via `nix run github:Nivology/flake#<package>`. Exposed as `packages` in the flake for `x86_64-linux`.
   - [`nushell/`](/pkgs/nushell): Shell of choice. Wrapped via `mkDerivation` with `makeBinaryWrapper`.
@@ -45,7 +52,7 @@
 - [`default.nix`](/default.nix): Configures the [flake-compat](https://github.com/NixOS/flake-compat) layer for flakeless consumers. Provides every flake output under `outputs`.
 - [`flake.nix`](/flake.nix): The main entrypoint. Uses [adios-flake](#adios-flake) to define and orchestrate every one of its outputs in a self contained form-factor. Does not define its own inputs.
 - [`shell.nix`](/shell.nix): Main configuration devShell. Exposes LSPs for internal use and is exposed by the `devShells.${system}.default` flake output for `x86_64-linux`.
-- [`README.md`](#table-of-contents): <span id=readme>You are here</span>!
+- [`README.md`](#table-of-contents): You are here!
 
 ## Module Dependencies
 <div align=center>

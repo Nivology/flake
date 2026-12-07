@@ -3,7 +3,7 @@
     generateHostKeys = !config.sops.enable;
     hostKeys = lib.optionals config.sops.enable [
       {
-        path = config.sops.secrets."ssh_key".path;
+        path = config.sops.secrets."ssh-key".path;
         type = "ed25519";
       }
     ];

@@ -25,7 +25,14 @@
 
         nixosModules.default = moduleWithSystem (
           { self', ... }: _: {
-            _module.args = { inherit inputs self self'; };
+            _module.args = {
+              inherit
+                inputs
+                self
+                self'
+                treeOf
+                ;
+            };
             imports = treeOf "modules/nixos" ++ [
               inputs.disko.nixosModules.default
               inputs.hjem.nixosModules.default
