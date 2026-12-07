@@ -1,7 +1,6 @@
-{ self', pkgs, ... }:
-{
+{ self', pkgs, ... }: {
   packages = builtins.attrValues {
     inherit (self'.packages) nvim zen-browser;
-    inherit (pkgs) legcord zathura;
+    inherit (pkgs) legcord myx zathura;
   };
 }

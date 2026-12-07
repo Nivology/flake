@@ -6,7 +6,7 @@
   ...
 }:
 let
-  signingkey = osConfig.sops.secrets."${config.user}/ssh_key".path;
+  signingkey = osConfig.sops.secrets."${config.user}/ssh-key".path;
 in
 {
   xdg.config.files."git/config" = {

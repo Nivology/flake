@@ -1,8 +1,8 @@
 {
-  self,
   self',
   config,
   lib,
+  treeOf,
   ...
 }:
 {
@@ -20,7 +20,7 @@
     ];
   };
 
-  hjem.users.mimikyu.imports = [ (self.outPath + "/users/mimikyu.nix") ];
+  hjem.users.mimikyu.imports = treeOf "users/mimikyu";
 
   users.mutableUsers = false;
   users.users.root.initialPassword = "!";
