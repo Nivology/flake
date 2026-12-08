@@ -26,7 +26,6 @@ in
       };
 
       core = {
-        sshCommand = "${lib.getExe pkgs.openssh} -i ${signingkey}";
         compression = 9;
         whitespace = "error";
       };
