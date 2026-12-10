@@ -56,7 +56,12 @@
     "repo": "secrets",
     "rev": "4cd924263839ef0d76ef042c4166168ac019a103",
     "narHash": "sha256-YeCcLhN/6AA4FoIqyKZ+17K2/W1xqatDxt8N7Bht2K4=",
-    "lastModified": 1796309306
+    "lastModified": 1796309306,
+    "signedBy": {
+      "signer": "MisterKartoffel",
+      "keys": "sha256-920bb302ff555216e9672ccd8a8616e147c9afd8df669f1d8d77238fce71fd6d",
+      "since": "4cd924263839ef0d76ef042c4166168ac019a103"
+    }
   },
   "sops-nix": {
     "type": "github",
