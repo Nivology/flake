@@ -53,7 +53,7 @@
         "myx-config.toml" = {
           inherit owner group;
           file = (pkgs.formats.toml { }).generate "myx-config.toml" {
-            client_id = config.sops.placeholder."mimikyu/spotify/client-id";
+            client_id = config.sops.placeholder."${owner}/spotify/client-id";
             protocol = "kitty";
             bitrate = 320;
           };
