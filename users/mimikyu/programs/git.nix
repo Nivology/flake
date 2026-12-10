@@ -6,7 +6,8 @@
   ...
 }:
 let
-  signingkey = osConfig.sops.secrets."${config.user}/ssh-key".path;
+  # Keep ed25519 until GitHub supports mldsa44-ed25519
+  signingkey = osConfig.sops.secrets."${config.user}/ssh/ed25519".path;
 in
 {
   xdg.config.files."git/config" = {

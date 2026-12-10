@@ -22,23 +22,31 @@
             key = "password";
             neededForUsers = true;
           };
-
-          "${owner}/age-key" = {
-            inherit owner group sopsFile;
-            key = "age-key";
-          };
-
-          "${owner}/spotify/client-id" = {
-            inherit owner group sopsFile;
-            key = "spotify/client-id";
-          };
         }
-        // lib.optionalAttrs config.services.openssh.enable {
-          "${owner}/ssh-key" = {
-            inherit owner group sopsFile;
-            key = "ssh-key";
-          };
-        }
+        // builtins.listToAttrs (
+          map
+            (key: {
+              name = "${owner}/${key}";
+              value = {
+                inherit
+                  owner
+                  group
+                  sopsFile
+                  key
+                  ;
+              };
+            })
+            (
+              [
+                "age/key"
+                "spotify/client-id"
+              ]
+              ++ lib.optionals config.services.openssh.enable [
+                "ssh/ed25519"
+                "ssh/mldsa44-ed25519"
+              ]
+            )
+        )
       );
 
       templates = {
