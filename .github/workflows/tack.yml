@@ -63,6 +63,9 @@ jobs:
     - name: "Update pins"
       run: nix run nixpkgs#tack -- update
 
+    - name: "Check input signatures"
+      run: nix run nixpkgs#tack -- verify --base origin/main
+
     - name: "Check for diffs"
       id: check
       run: |
