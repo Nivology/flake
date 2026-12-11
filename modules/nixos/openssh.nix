@@ -1,5 +1,7 @@
 { config, lib, ... }: {
   services.openssh = {
+    enableRecommendedAlgorithms = false;
+
     generateHostKeys = !config.sops.enable;
     hostKeys = lib.optionals config.sops.enable (
       map
