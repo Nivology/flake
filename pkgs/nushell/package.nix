@@ -4,27 +4,29 @@
   makeBinaryWrapper,
   nushell,
   path,
-  stdenvNoCC,
+  symlinkJoin,
 }:
 let
   theme = import ./theme.nix { inherit fetchurl; };
 in
-stdenvNoCC.mkDerivation {
+symlinkJoin {
   inherit (nushell) name meta passthru;
-  src = ./config;
+  paths = [ nushell ];
   nativeBuildInputs = [ makeBinaryWrapper ];
-  phases = [ "installPhase" ];
 
-  installPhase = ''
-    mkdir -p $out/share $out/bin
-    cp -r --no-preserve=mode $src $out/share/nushell
+  postBuild = ''
+    rm "$out/bin/nu"
 
-    ln -sf ${theme} $out/share/nushell/autoload/${theme.name}
+    mkdir -p "$out/share"
+    cp -r --no-preserve=mode ${./config} "$out/share/nushell"
 
-    substituteInPlace $out/share/nushell/modules/command-not-found.nu \
+    mkdir -p "$out/share/nushell/autoload"
+    ln -sf ${theme} "$out/share/nushell/autoload/${theme.name}"
+
+    substituteInPlace "$out/share/nushell/modules/command-not-found.nu" \
       --replace-fail "@dbPath@" "${path + "/programs.sqlite"}"
 
-    makeBinaryWrapper ${lib.getExe nushell} $out/bin/nu \
+    makeBinaryWrapper ${lib.getExe nushell} "$out/bin/nu" \
       --inherit-argv0 \
       --add-flags "--config-home $out/share/nushell"
   '';
