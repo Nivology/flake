@@ -1,4 +1,6 @@
 { config, lib, ... }: {
+  # Revisit this module after #544377 hits nixos-unstable:
+  # https://github.com/NixOS/nixpkgs/pull/544377
   config = lib.mkIf config.services.oo7.enable {
     services.gnome.gnome-keyring.enable = false;
 
