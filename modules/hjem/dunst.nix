@@ -1,10 +1,5 @@
-{ pkgs, lib, ... }:
-let
-  packages = builtins.attrValues { inherit (pkgs) dunst; };
-in
-{
-  inherit packages;
-  systemd = { inherit packages; };
+{ pkgs, lib, ... }: {
+  systemd.packages = builtins.attrValues { inherit (pkgs) dunst; };
 
   xdg.config.files."dunst/dunstrc" = {
     generator = lib.generators.toINI { };

@@ -1,9 +1,5 @@
-{ config, pkgs, ... }:
-let
-  xdg.cache = config.xdg.cache.directory;
-in
-{
-  packages = builtins.attrValues { inherit (pkgs) direnv nix-direnv; };
+{ config, pkgs, ... }: {
+  packages = builtins.attrValues { inherit (pkgs) direnv; };
 
   xdg.config.files."direnv/direnv.toml" = {
     generator = (pkgs.formats.toml { }).generate "direnv-direnv.toml";
@@ -22,7 +18,7 @@ in
     direnv_layout_dir() {
       local HASH
       HASH="$(printf '%s' "$PWD" | sha256sum)"
-      echo "${xdg.cache}/direnv/layouts/''${HASH:0:32}-''${PWD##*/}"
+      echo "${config.xdg.cache.directory}/direnv/layouts/''${HASH:0:32}-''${PWD##*/}"
     }
   '';
 

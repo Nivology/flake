@@ -5,8 +5,6 @@
   ...
 }:
 {
-  packages = builtins.attrValues { inherit (pkgs) vellum; };
-
   xdg.config.files."vellum/config.toml" = {
     generator = (pkgs.formats.toml { }).generate "vellum-config.toml";
     value = {

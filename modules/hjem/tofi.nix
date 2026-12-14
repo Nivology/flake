@@ -1,6 +1,4 @@
 { pkgs, lib, ... }: {
-  packages = builtins.attrValues { inherit (pkgs) tofi; };
-
   xdg.config.files."tofi/config" = {
     generator = lib.generators.toKeyValue { };
     value = {
