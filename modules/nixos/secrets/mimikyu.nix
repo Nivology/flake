@@ -9,7 +9,6 @@
   sops =
     let
       owner = "mimikyu";
-      group = "users";
     in
     {
       secrets = lib.mkIf config.sops.enable (
@@ -30,7 +29,6 @@
               value = {
                 inherit
                   owner
-                  group
                   sopsFile
                   key
                   ;
@@ -51,7 +49,7 @@
 
       templates = {
         "myx-config.toml" = {
-          inherit owner group;
+          inherit owner;
           file = (pkgs.formats.toml { }).generate "myx-config.toml" {
             client_id = config.sops.placeholder."${owner}/spotify/client-id";
             protocol = "kitty";
@@ -64,7 +62,7 @@
           https://github.com/nix-community/nh/issues/720
         */
         "github-token" = {
-          inherit owner group;
+          inherit owner;
           content = config.sops.placeholder."access-tokens/github";
         };
       };
