@@ -19,26 +19,15 @@
         nixosConfigurations = builtins.mapAttrs (
           hostname: _:
           lib.nixosSystem {
+            specialArgs = { inherit inputs self; };
             modules = [ self.nixosModules.default ] ++ treeOf "hosts/${hostname}";
           }
         ) (builtins.readDir ./hosts);
 
         nixosModules.default = moduleWithSystem (
           { self', ... }: _: {
-            _module.args = {
-              inherit
-                inputs
-                self
-                self'
-                treeOf
-                ;
-            };
-            imports = treeOf "modules/nixos" ++ [
-              inputs.disko.nixosModules.default
-              inputs.hjem.nixosModules.default
-              inputs.preservation.nixosModules.default
-              inputs.sops-nix.nixosModules.default
-            ];
+            _module.args = { inherit self' treeOf; };
+            imports = treeOf "modules/nixos";
           }
         );
 
