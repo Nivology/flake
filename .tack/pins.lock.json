@@ -54,9 +54,9 @@
     "type": "github",
     "owner": "Nivology",
     "repo": "secrets",
-    "rev": "b8f3001c02e20a9aa6e64bce8b66ae8b54045b1d",
-    "narHash": "sha256-PK5mzmfJEpfzufxCNgYM4Lkv3viC8SBSDpEoQqM43xk=",
-    "lastModified": 1796911285,
+    "rev": "d7aa294c1e6db21f1a2d05184c0eefb1171e161e",
+    "narHash": "sha256-p6q3VgR/GopVX+vRWpwy1NgVXOlkKknQeCcLSx9FYlE=",
+    "lastModified": 1797258711,
     "signedBy": {
       "signer": "MisterKartoffel",
       "keys": "sha256-920bb302ff555216e9672ccd8a8616e147c9afd8df669f1d8d77238fce71fd6d",
