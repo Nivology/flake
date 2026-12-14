@@ -20,7 +20,10 @@
     ];
   };
 
-  hjem.users.mimikyu.imports = treeOf "users/mimikyu";
+  hjem.users.mimikyu = {
+    imports = treeOf "users/mimikyu";
+    clobberFiles = true;
+  };
 
   users.mutableUsers = false;
   users.users.root.initialPassword = "!";
