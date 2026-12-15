@@ -4,11 +4,7 @@
 
     useNetworkd = true;
     useDHCP = false;
-
-    wireless.iwd = {
-      enable = true;
-      settings.Network.EnableIPv6 = false;
-    };
+    wireless.iwd.enable = true;
   };
 
   systemd.network = {
@@ -22,6 +18,7 @@
       bondConfig = {
         Mode = "active-backup";
         PrimaryReselectPolicy = "better";
+        MIIMonitorSec = "100ms";
       };
     };
 
