@@ -50,8 +50,8 @@ jobs:
           workflows:
           - '.github/workflows/**'
 
-  formatter:
-    name: "Formatter"
+  formatting:
+    name: "Formatting"
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -74,8 +74,8 @@ jobs:
     - name: "Run formatter"
       run: nix fmt -- --ci
 
-  check:
-    name: "Flake check"
+  flake:
+    name: "Flake"
     needs: eval
     if: needs.eval.outputs.flake == 'true'
     runs-on: ubuntu-latest
@@ -98,8 +98,8 @@ jobs:
     - name: "Run flake check"
       run: nix flake check --all-systems
 
-  actionlint:
-    name: "Actionlint"
+  workflows:
+    name: "Workflows"
     needs: eval
     if: needs.eval.outputs.workflows == 'true'
     runs-on: ubuntu-latest
@@ -125,17 +125,17 @@ jobs:
   sentinel:
     name: "No failures"
     needs:
-    - check
     - eval
-    - formatter
-    - actionlint
+    - flake
+    - formatting
+    - workflows
     if: always()
     runs-on: ubuntu-slim
     timeout-minutes: 1
 
     steps:
     - name: "Check upstream results"
-      if: >
+      if: >-
         contains(needs.*.result, 'failure') ||
         contains(needs.*.result, 'cancelled')
       run: exit 1
