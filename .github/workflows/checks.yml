@@ -112,28 +112,15 @@ jobs:
         persist-credentials: false
         sparse-checkout: .github
 
-    - name: "Actionlint"
-      uses: kjanat/actionlint@220b76cfa568e00ed8b3c476898f849a722b88e2 # v1.17.1
+    - parallel:
+      - name: "Actionlint"
+        uses: kjanat/actionlint@220b76cfa568e00ed8b3c476898f849a722b88e2 # v1.17.1
 
-  zizmor:
-    name: "Zizmor"
-    needs: eval
-    if: needs.eval.outputs.workflows == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-    - name: "Checkout .github"
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        sparse-checkout: .github
-        persist-credentials: false
-
-    - name: "Zizmor"
-      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-      with:
-        advanced-security: false
-        annotations: true
+      - name: "Zizmor"
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          annotations: true
 
   sentinel:
     name: "No failures"
@@ -142,7 +129,6 @@ jobs:
     - eval
     - formatter
     - actionlint
-    - zizmor
     if: always()
     runs-on: ubuntu-slim
     timeout-minutes: 1
