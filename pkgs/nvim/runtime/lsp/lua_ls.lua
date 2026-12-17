@@ -12,10 +12,11 @@ local root_markers = {
   "selene.yml",
 }
 
+---@type vim.lsp.Config
 return {
   cmd = { "lua-language-server" },
-  root_markers = root_markers,
   filetypes = { "lua" },
+  root_markers = root_markers,
   settings = {
     Lua = {
       runtime = {

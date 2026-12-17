@@ -8,6 +8,7 @@ local root_markers = {
   "shell.nix",
 }
 
+---@type vim.lsp.Config
 return {
   cmd = { "nil" },
   filetypes = { "nix" },

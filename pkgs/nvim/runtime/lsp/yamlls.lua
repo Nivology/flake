@@ -2,10 +2,10 @@ if vim.fn.executable("yaml-language-server") ~= 1 then
   return {}
 end
 
+---@type vim.lsp.Config
 return {
   cmd = function(dispatchers)
-    local cmd = "yaml-language-server"
-    return vim.lsp.rpc.start({ cmd, "--stdio" }, dispatchers)
+    return vim.lsp.rpc.start({ "yaml-language-server", "--stdio" }, dispatchers)
   end,
   filetypes = { "yaml" },
   settings = {
