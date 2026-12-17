@@ -13,19 +13,17 @@
 mkShellNoCC {
   name = "NixOS";
 
-  packages = builtins.attrValues {
-    inherit
-      # keep-sorted start
+  packages = [
+    # keep-sorted start
 
-      lua-language-server
-      nil
-      tack
-      yaml-language-server
-      zizmor
+    lua-language-server
+    nil
+    tack
+    yaml-language-server
+    zizmor
 
-      # keep-sorted end
-      ;
-  };
+    # keep-sorted end
+  ];
 
   env.TACK_NIX_CONF_TOKENS = 1;
 
