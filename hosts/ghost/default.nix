@@ -1,7 +1,6 @@
 {
   system.stateVersion = "26.05";
   preservation.enable = true;
-  sops.enable = true;
   time.timeZone = "America/Sao_Paulo";
   boot.zswap.enable = true;
   console.keyMap = "br-abnt2";

@@ -35,8 +35,9 @@ in
 
     files = lib.optionals config.sops.enable [
       {
-        file = config.sops.age.keyFile;
+        file = "/var/lib/nix-secrets/identities.txt";
         inInitrd = true;
+        mode = "0400";
         configureParent = true;
         parent.mode = "0700";
       }
