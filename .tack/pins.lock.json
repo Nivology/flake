@@ -5,8 +5,7 @@
     "hjem": "github:feel-co/hjem",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "preservation": "github:nix-community/preservation",
-    "secrets": "github:Nivology/secrets",
-    "sops-nix": "github:Mic92/sops-nix",
+    "secrets": "path:../secrets",
     "zen-browser": "github:youwen5/zen-browser-flake"
   },
   "adios-flake": {
@@ -51,26 +50,12 @@
     "lastModified": 1792953443
   },
   "secrets": {
-    "type": "github",
-    "owner": "Nivology",
-    "repo": "secrets",
-    "rev": "d7aa294c1e6db21f1a2d05184c0eefb1171e161e",
-    "narHash": "sha256-p6q3VgR/GopVX+vRWpwy1NgVXOlkKknQeCcLSx9FYlE=",
-    "lastModified": 1797258711,
-    "signedBy": {
-      "signer": "MisterKartoffel",
-      "keys": "sha256-920bb302ff555216e9672ccd8a8616e147c9afd8df669f1d8d77238fce71fd6d",
-      "since": "4cd924263839ef0d76ef042c4166168ac019a103"
-    }
-  },
-  "sops-nix": {
-    "type": "github",
-    "owner": "Mic92",
-    "repo": "sops-nix",
-    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265,
-    "public": true
+    "type": "path",
+    "path": "/home/mimikyu/Projects/Nivology/secrets",
+    "lastModified": 1797612445,
+    "mtimeNanos": 1797612445718742163,
+    "treeSize": 1758200,
+    "treeEntries": 1288
   },
   "zen-browser": {
     "type": "github",
