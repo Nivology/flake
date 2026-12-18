@@ -21,21 +21,21 @@
   - `<hostname>/`: `<hostname>`'s entrypoint. 
     - [`default.nix`](/hosts/ghost/default.nix): Every optionally enabled NixOS module is enabled here.
     - [`disko.nix`](/hosts/ghost/disko.nix): Declarative disk formatting powered by [disko](#module-dependencies).
+    - [`secrets.nix`](/hosts/ghost/secrets.nix): Host-specific secret and template definitions via [nix-secrets](#module-dependencies).
     - [`users.nix`](/hosts/ghost/users.nix): Every user that exists in this host is declared here.
-    - [`secrets.nix`](/hosts/ghost/secrets.nix): Host-specific secret definitions via [sops-nix](#module-dependencies).
     - `...`
 - [`users/`](/users)
   - `<username>/`: `<username>`'s entrypoint.
-    - [`default.nix`](/users/mimikyu/default.nix): Used to install packages that are not currently in a [hjem](#module-dependencies) module.
-    - [`secrets.nix`](/users/mimikyu/secrets.nix): Links user-specific secrets declared in [`/modules/nixos/secrets/<username>`](/modules/nixos/secrets/mimikyu) in-place with [hjem](#module-dependencies).
     - [`programs/`](/users/mimikyu/programs): User-specific program settings.
+    - [`default.nix`](/users/mimikyu/default.nix): Used to install packages that are not currently in a [hjem](#module-dependencies) module.
+    - [`secrets.nix`](/users/mimikyu/secrets.nix): User-specific secret and template definitions.
     - `...`
 - [`modules/`](/modules): Every module that defines something in some module system lies here.
   - [`hjem/`](/modules/hjem): Modules that use [hjem](#module-dependencies) for `$HOME` management. Exposed as `nixosModules.default` in the flake.
+    - [`secrets.nix`](/modules/hjem/secrets.nix): Common secrets for use among all users.
   - [`nixos/`](/modules/nixos): Modules from the NixOS module system. Exposed as `hjemModules.default` in the flake.
     - [`preservation/`](/modules/nixos/preservation): System state persistence using [preservation](#module-dependencies).
-    - [`secrets/`](/modules/nixos/secrets): Declarative secret management for host-agnostic and user-specific secrets with [sops-nix](#module-dependencies).
-    - [`systemd/`](/modules/nixos/systemd): Every systemd-related change. For organizational purposes.
+    - [`secrets.nix`](/modules/nixos/secrets.nix): Declarative secret management for host-agnostic secrets.
     - `...`
 - [`pkgs/`](/pkgs): Portable standalone wrapped packages, callable via `nix run github:Nivology/flake#<package>`. Exposed as `packages` in the flake for `x86_64-linux`.
   - [`nushell/`](/pkgs/nushell): Shell of choice. Wrapped via `mkDerivation` with `makeBinaryWrapper`.
@@ -64,7 +64,7 @@
 | **disko** | [nix-community/disko](https://github.com/nix-community/disko) | Declarative disk partitioning and formatting using nix |
 | **hjem** | [feel-co/hjem](https://github.com/feel-co/hjem) | Streamlined, elegant $HOME management with Nix |
 | **preservation** | [nix-community/preservation](https://github.com/nix-community/preservation) | Nix tooling to enable declarative management of non-volatile system state |
-| **sops-nix** | [Mic92/sops-nix](https://github.com/Mic92/sops-nix) | Atomic secret provisioning for NixOS based on sops |
+| **nix-secrets** | [unnamed-systems/nix-secrets](https://github.com/unnamed-systems/nix-secrets) | A postmodern secrets manager for NixOS |
 | **Zen Browser** | [youwen5/zen-browser-flake](https://github.com/youwen5/zen-browser-flake) | Nix flake for Zen Browser, with automatic updates |
 </div>
 
