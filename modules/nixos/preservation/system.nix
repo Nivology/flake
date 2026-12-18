@@ -33,7 +33,7 @@ in
       }
     ];
 
-    files = lib.optionals config.sops.enable [
+    files = lib.optionals config.security.nix-secrets.enable [
       {
         file = "/var/lib/nix-secrets/identities.txt";
         inInitrd = true;
