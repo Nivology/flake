@@ -11,7 +11,6 @@
         })
         [
           "mldsa44-ed25519"
-          "ed25519" # Termius doesn't support hybrid keys yet
         ]
     );
 
