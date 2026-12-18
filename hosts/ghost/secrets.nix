@@ -25,5 +25,8 @@
         // secret
       )
       {
+        "mimikyu/password".neededForUsers = true;
+        "mimikyu/age/key".owner = "mimikyu";
+        "ssh/mldsa44-ed25519" = { };
       };
 }
