@@ -31,7 +31,7 @@
       };
 
       extraOptions = ''
-        !include ${config.sops.templates."nix-tokens.conf".path}
+        !include ${config.templates."nix-tokens.conf".path}
       '';
     };
 }
