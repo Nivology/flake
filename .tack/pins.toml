@@ -13,10 +13,11 @@ preservation.url = "github:nix-community/preservation"
 zen-browser.url = "github:youwen5/zen-browser-flake"
 
 [inputs.secrets]
-url = "path:../secrets"
-
-[tack]
-recomposable = true
+url = "github:Nivology/secrets"
+signers = [ "MisterKartoffel" ]
 
 [signers]
 MisterKartoffel = "keys/MisterKartoffel.keys"
+
+[tack]
+recomposable = true
