@@ -1,10 +1,46 @@
-{ osConfig, config, ... }: {
-  xdg.state.files."nh/github-token".source = osConfig.sops.templates."github-token".path;
-  xdg.config.files."myx/config.toml".source = osConfig.sops.templates."myx-config.toml".path;
+{
+  inputs,
+  osConfig,
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
+  security.nix-secrets = {
+    enable = true;
+    identityPaths = [ osConfig.secrets."${config.user}/age/key".path ];
+  };
 
-  xdg.config.files."sops/age/keys.txt".source = osConfig.sops.secrets."${config.user}/age/key".path;
+  secrets =
+    lib.attrsets.mapAttrs
+      (
+        _: secret:
+        let
+          user = "/hjem/" + config.user;
+        in
+        {
+          recipients = [ config.user ];
+          storage = inputs.secrets + user;
+          storagePath = "/home/mimikyu/Projects/Nivology/secrets" + user;
+        }
+        // secret
+      )
+      {
+        "ssh/mldsa44-ed25519".path = config.directory + "/.ssh/id_mldsa44_ed25519";
+        "ssh/ed25519".path = config.directory + "/.ssh/id_ed25519";
+        "spotify/client-id" = { };
+        "rex/token" = { };
+      };
 
-  files.".ssh/id_ed25519".source = osConfig.sops.secrets."${config.user}/ssh/ed25519".path;
-  files.".ssh/id_mldsa44_ed25519".source =
-    osConfig.sops.secrets."${config.user}/ssh/mldsa44-ed25519".path;
+  templates = {
+    "myx-config.toml" = {
+      content = (pkgs.formats.toml { }).generate "myx-config.toml" {
+        client_id = config.secrets."spotify/client-id".templateKey;
+        protocol = "kitty";
+        bitrate = 320;
+      };
+      path = config.xdg.config.directory + "/myx/config.toml";
+    };
+  };
 }
