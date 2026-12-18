@@ -2,11 +2,11 @@
   services.openssh = {
     enableRecommendedAlgorithms = false;
 
-    generateHostKeys = !config.sops.enable;
-    hostKeys = lib.optionals config.sops.enable (
+    generateHostKeys = !config.security.nix-secrets.enable;
+    hostKeys = lib.optionals config.security.nix-secrets.enable (
       map
         (type: {
-          inherit (config.sops.secrets."ssh/${type}") path;
+          inherit (config.secrets."ssh/${type}") path;
           inherit type;
         })
         [

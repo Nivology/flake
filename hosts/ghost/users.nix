@@ -12,8 +12,10 @@
     description = "Felipe Duarte";
     extraGroups = [ "wheel" ];
 
-    initialPassword = lib.mkIf (!config.sops.enable) "nixos";
-    hashedPasswordFile = lib.mkIf config.sops.enable config.sops.secrets."${name}/password".path;
+    initialPassword = lib.mkIf (!config.security.nix-secrets.enable) "nixos";
+    hashedPasswordFile =
+      lib.mkIf config.security.nix-secrets.enable
+        config.secrets."${name}/password".path;
 
     openssh.authorizedKeys.keys = [
       "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJRyJ3RdkVQsdZpnQ0+hPPwzI+lg9XprrK3ntSFPldhBsA4sywtAy4U2P+9DtdeON29opxsUyiDd2yprr2iwWG8= termius@s20fe"

@@ -6,7 +6,6 @@
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "preservation": "github:nix-community/preservation",
     "secrets": "github:Nivology/secrets",
-    "sops-nix": "github:Mic92/sops-nix",
     "zen-browser": "github:youwen5/zen-browser-flake"
   },
   "adios-flake": {
@@ -54,23 +53,14 @@
     "type": "github",
     "owner": "Nivology",
     "repo": "secrets",
-    "rev": "d7aa294c1e6db21f1a2d05184c0eefb1171e161e",
-    "narHash": "sha256-p6q3VgR/GopVX+vRWpwy1NgVXOlkKknQeCcLSx9FYlE=",
-    "lastModified": 1797258711,
+    "rev": "e729600f471c4612ebb3003aa657e88b0cea2f1b",
+    "narHash": "sha256-S7TKWIAvgKnpAmTFqvQLTx0Heu654OV2sk+nxdS6Tfw=",
+    "lastModified": 1797621949,
     "signedBy": {
       "signer": "MisterKartoffel",
       "keys": "sha256-920bb302ff555216e9672ccd8a8616e147c9afd8df669f1d8d77238fce71fd6d",
-      "since": "4cd924263839ef0d76ef042c4166168ac019a103"
+      "since": "d6a973d4b9d7a940f7aa96999c622309f488daae"
     }
-  },
-  "sops-nix": {
-    "type": "github",
-    "owner": "Mic92",
-    "repo": "sops-nix",
-    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265,
-    "public": true
   },
   "zen-browser": {
     "type": "github",

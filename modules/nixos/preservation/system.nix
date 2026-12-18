@@ -33,10 +33,11 @@ in
       }
     ];
 
-    files = lib.optionals config.sops.enable [
+    files = lib.optionals config.security.nix-secrets.enable [
       {
-        file = config.sops.age.keyFile;
+        file = "/var/lib/nix-secrets/identities.txt";
         inInitrd = true;
+        mode = "0400";
         configureParent = true;
         parent.mode = "0700";
       }
