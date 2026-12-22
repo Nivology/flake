@@ -66,6 +66,7 @@
         command = lib.meta.getExe pkgs.tombi;
         options = [ "lint" ];
         includes = [ "*.toml" ];
+        priority = 1;
       };
     };
   };

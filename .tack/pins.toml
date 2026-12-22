@@ -7,8 +7,8 @@ nixpkgs = "nixpkgs"
 [inputs]
 nixpkgs.url = "nixpkgs:nixos-unstable"
 adios-flake.url = "github:Mic92/adios-flake"
-hjem.url = "github:feel-co/hjem"
 disko.url = "github:nix-community/disko"
+hjem.url = "github:feel-co/hjem"
 preservation.url = "github:nix-community/preservation"
 zen-browser.url = "github:youwen5/zen-browser-flake"
 
