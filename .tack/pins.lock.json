@@ -5,7 +5,7 @@
     "hjem": "github:feel-co/hjem",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "preservation": "github:nix-community/preservation",
-    "secrets": "github:Nivology/secrets",
+    "vault": "github:Nivology/vault",
     "zen-browser": "github:youwen5/zen-browser-flake"
   },
   "adios-flake": {
@@ -49,17 +49,17 @@
     "narHash": "sha256-s/A2rSO2Ndf8Y5yiouesnI/3Zkn9pmVGF2NxFxOUvx8=",
     "lastModified": 1792953443
   },
-  "secrets": {
+  "vault": {
     "type": "github",
     "owner": "Nivology",
-    "repo": "secrets",
-    "rev": "e729600f471c4612ebb3003aa657e88b0cea2f1b",
-    "narHash": "sha256-S7TKWIAvgKnpAmTFqvQLTx0Heu654OV2sk+nxdS6Tfw=",
-    "lastModified": 1797621949,
+    "repo": "vault",
+    "rev": "1739b9d62174367889ee0369445478e26dcaf45f",
+    "narHash": "sha256-io3nIsykXxc20mcdkwvvbo/GlDIxhboGwkaGJbQ4k3c=",
+    "lastModified": 1797944337,
     "signedBy": {
       "signer": "MisterKartoffel",
       "keys": "sha256-920bb302ff555216e9672ccd8a8616e147c9afd8df669f1d8d77238fce71fd6d",
-      "since": "d6a973d4b9d7a940f7aa96999c622309f488daae"
+      "since": "1739b9d62174367889ee0369445478e26dcaf45f"
     }
   },
   "zen-browser": {

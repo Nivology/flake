@@ -21,7 +21,7 @@
         in
         {
           recipients = [ config.user ];
-          storage = inputs.secrets + user;
+          storage = inputs.vault + user;
           storagePath = "/home/mimikyu/Projects/Nivology/secrets" + user;
         }
         // secret

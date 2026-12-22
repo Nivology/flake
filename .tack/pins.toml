@@ -12,8 +12,8 @@ disko.url = "github:nix-community/disko"
 preservation.url = "github:nix-community/preservation"
 zen-browser.url = "github:youwen5/zen-browser-flake"
 
-[inputs.secrets]
-url = "github:Nivology/secrets"
+[inputs.vault]
+url = "github:Nivology/vault"
 signers = [ "MisterKartoffel" ]
 
 [signers]
