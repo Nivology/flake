@@ -1,4 +1,6 @@
-if vim.fn.executable("nixd") ~= 1 or vim.fn.executable("nil") == 1 then
+local cmd = "nixd"
+
+if vim.fn.executable("nil") == 1 or vim.fn.executable(cmd) ~= 1 then
   return {}
 end
 
@@ -10,7 +12,7 @@ local root_markers = {
 
 ---@type vim.lsp.Config
 return {
-  cmd = { "nixd" },
+  cmd = { cmd },
   filetypes = { "nix" },
   root_markers = root_markers,
 }
