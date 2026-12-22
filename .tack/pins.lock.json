@@ -53,9 +53,9 @@
     "type": "github",
     "owner": "Nivology",
     "repo": "vault",
-    "rev": "1739b9d62174367889ee0369445478e26dcaf45f",
-    "narHash": "sha256-io3nIsykXxc20mcdkwvvbo/GlDIxhboGwkaGJbQ4k3c=",
-    "lastModified": 1797944337,
+    "rev": "c66b66513fd74b234d885bfabd8f38f5f5391eaf",
+    "narHash": "sha256-w2RA3o69aLANeqVeba9JzAEIvPr2BO9itVZmh3IJ2qE=",
+    "lastModified": 1797945919,
     "signedBy": {
       "signer": "MisterKartoffel",
       "keys": "sha256-920bb302ff555216e9672ccd8a8616e147c9afd8df669f1d8d77238fce71fd6d",
