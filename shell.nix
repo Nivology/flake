@@ -5,6 +5,7 @@
   mkShellNoCC,
   nil,
   tack,
+  tombi,
   yaml-language-server,
   zizmor,
 
@@ -19,6 +20,7 @@ mkShellNoCC {
     lua-language-server
     nil
     tack
+    tombi
     yaml-language-server
     zizmor
 

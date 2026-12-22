@@ -55,6 +55,18 @@
           "*.yml"
         ];
       };
+
+      tombi-fmt = {
+        command = lib.meta.getExe pkgs.tombi;
+        options = [ "format" ];
+        includes = [ "*.toml" ];
+      };
+
+      tombi-lint = {
+        command = lib.meta.getExe pkgs.tombi;
+        options = [ "lint" ];
+        includes = [ "*.toml" ];
+      };
     };
   };
 }
