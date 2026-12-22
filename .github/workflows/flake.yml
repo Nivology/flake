@@ -21,7 +21,6 @@ concurrency:
 jobs:
   eval:
     name: "Evaluate required rebuilds"
-    if: ${{ !inputs.FORCE }}
     runs-on: ubuntu-slim
     timeout-minutes: 1
 
@@ -29,18 +28,19 @@ jobs:
       pull-requests: read # used by REST to fetch list of modified files
 
     outputs:
-      changes: ${{ steps.filter.outputs.changes }}
-      packages: ${{ steps.filter.outputs.packages }}
-      devShells: ${{ steps.filter.outputs.devShells }}
-      hosts: ${{ steps.filter.outputs.hosts }}
+      packages: ${{ inputs.FORCE || steps.filter.outputs.packages }}
+      devShells: ${{ inputs.FORCE || steps.filter.outputs.devShells }}
+      hosts: ${{ inputs.FORCE || steps.filter.outputs.hosts }}
 
     steps:
     - name: "Checkout repository"
+      if: ${{ !inputs.FORCE }}
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
 
     - name: "Filter paths"
+      if: ${{ !inputs.FORCE }}
       id: filter
       uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
       with:
@@ -67,7 +67,10 @@ jobs:
 
   matrices:
     name: "Generate job matrices"
-    if: needs.eval.outputs.changes != '[]' || inputs.FORCE
+    if: >-
+      needs.eval.outputs.hosts == 'true' ||
+      needs.eval.outputs.devShells == 'true' ||
+      needs.eval.outputs.packages == 'true'
     needs: eval
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -91,7 +94,7 @@ jobs:
             ec6c99d6-ceb6-4954-b487-b4e50156014e > NIVOLOGY_SECRETS_RO
 
     - name: "Install Nix"
-      if: needs.eval.outputs.hosts == 'true' || inputs.FORCE
+      if: needs.eval.outputs.hosts == 'true'
       id: nix
       background: true
       uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
@@ -103,13 +106,12 @@ jobs:
       background: true
       env:
         FILTERS: ${{ toJSON(needs.eval.outputs) }}
-        FORCE: ${{ inputs.FORCE || false }}
       run: |
         MATRIX=$(jq --null-input --compact-output \
-          --argjson filters "${FILTERS}" --argjson force "${FORCE}" '
+          --argjson filters "${FILTERS}" '
           [ ("x86_64-linux") as $system
           | ("devShells", "packages") as $output
-          | select($force or $filters[$output] == "true")
+          | select($filters[$output] == "true")
           | {$output, $system} ]
         ')
 
@@ -265,6 +267,7 @@ jobs:
   sentinel:
     name: "No failures"
     needs:
+    - eval
     - matrices
     - hosts
     - derivations

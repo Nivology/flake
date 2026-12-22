@@ -7,7 +7,7 @@
 }:
 {
   imports = [
-    inputs.secrets.nixosModules.default
+    inputs.vault.nixosModules.default
     (lib.mkAliasOptionModule [ "secrets" ] [ "security" "nix-secrets" "secrets" ])
     (lib.mkAliasOptionModule [ "templates" ] [ "security" "nix-secrets" "templates" ])
   ];

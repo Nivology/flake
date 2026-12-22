@@ -19,7 +19,7 @@
         in
         {
           recipients = [ config.networking.hostName ];
-          storage = inputs.secrets + host;
+          storage = inputs.vault + host;
           storagePath = "/home/mimikyu/Projects/Nivology/secrets" + host;
         }
         // secret
