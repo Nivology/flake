@@ -1,4 +1,6 @@
-if vim.fn.executable("tinymist") ~= 1 then
+local cmd = "tinymist"
+
+if vim.fn.executable(cmd) ~= 1 then
   return {}
 end
 
@@ -37,7 +39,7 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = { "tinymist" },
+  cmd = { cmd },
   filetypes = { "typst" },
   on_attach = function(client, bufnr)
     for _, command in ipairs({

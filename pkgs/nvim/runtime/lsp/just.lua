@@ -1,9 +1,11 @@
-if vim.fn.executable("just-lsp") ~= 1 then
+local cmd = "just-lsp"
+
+if vim.fn.executable(cmd) ~= 1 then
   return {}
 end
 
 ---@type vim.lsp.Config
 return {
-  cmd = { "just-lsp" },
+  cmd = { cmd },
   filetypes = { "just" },
 }
