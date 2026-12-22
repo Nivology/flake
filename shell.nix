@@ -6,6 +6,7 @@
   nil,
   tack,
   tombi,
+  vscode-json-languageserver,
   yaml-language-server,
   zizmor,
 
@@ -21,6 +22,7 @@ mkShellNoCC {
     nil
     tack
     tombi
+    vscode-json-languageserver
     yaml-language-server
     zizmor
 
