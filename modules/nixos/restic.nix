@@ -27,7 +27,7 @@ in
     paths = [ snapshotDir ];
     exclude = lib.optionals config.services.qbittorrent.enable [ "qBittorrent/Torrents" ];
 
-    backupPrepareCommand = command "snapshot -r";
+    backupPrepareCommand = command "snapshot -r /persist";
     backupCleanupCommand = command "delete";
 
     timerConfig = {
