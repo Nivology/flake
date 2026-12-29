@@ -2,11 +2,10 @@
   xdg.config.files."tofi/config" = {
     generator = lib.generators.toKeyValue { };
     value = {
-      font = "Commit Mono Nerd Font";
-      font-size = "24";
+      font = "Monospace";
 
       num-results = 5;
-      result-spacing = 25;
+      result-spacing = 15;
 
       width = "100%";
       height = "100%";
@@ -16,8 +15,7 @@
       padding-left = "35%";
 
       hide-cursor = true;
-      history = true;
-      fuzzy-match = true;
+      matching-algorithm = "fuzzy";
       drun-launch = true;
 
       include = pkgs.fetchurl {
