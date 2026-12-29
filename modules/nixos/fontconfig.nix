@@ -17,7 +17,7 @@
     defaultFonts = {
       serif = [ "FreeSerif" ];
       sansSerif = [ "FreeSans" ];
-      monospace = [ "Commit Mono Nerd Font" ];
+      monospace = [ "CommitMono Nerd Font Mono" ];
       emoji = [ "Noto Fonts Color Emoji" ];
     };
   };
