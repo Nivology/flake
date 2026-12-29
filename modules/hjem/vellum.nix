@@ -8,8 +8,7 @@
   xdg.config.files."vellum/config.toml" = {
     generator = (pkgs.formats.toml { }).generate "vellum-config.toml";
     value = {
-      remember_last_tool = false;
-      clear_on_escape = true;
+      clear_on_cancel = true;
       palette = [
         "#f38ba8"
         "#fab387"
