@@ -1,7 +1,7 @@
 {
   services.logind.settings.Login = {
     IdleAction = "sleep";
-    IdleActionSec = "0s";
+    IdleActionSec = "5m";
     HandlePowerKey = "sleep";
     HandlePowerKeyLongPress = "poweroff";
   };
