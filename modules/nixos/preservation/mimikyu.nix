@@ -19,7 +19,6 @@ in
           ".cache/neomutt"
           ".cache/nix"
           ".cache/tack"
-          ".config/legcord"
           ".config/zen"
           ".local/share/nushell"
           "Desktop"

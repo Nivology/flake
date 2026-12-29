@@ -1,4 +1,11 @@
-rec {
+let
+  Cookies.Allow = [
+    "https://web.whatsapp.com"
+    "https://youtube.com"
+    "https://github.com"
+    "https://discord.com"
+  ];
+in {
   /*
     Firefox Policy Reference:
     https://firefox-admin-docs.mozilla.org/reference/policies/
@@ -13,6 +20,7 @@ rec {
   # Content settings
   Permissions.Notifications.Allow = [
     "https://web.whatsapp.com"
+    "https://discord.com"
   ];
 
   PopupBlocking = {
@@ -44,11 +52,7 @@ rec {
   DisableTelemetry = true;
 
   # Network security
-  Cookies.Allow = [
-    "https://web.whatsapp.com"
-    "https://youtube.com"
-    "https://github.com"
-  ];
+  inherit (Cookies) Allow;
 
   DNSOverHTTPS.Enabled = false; # Uses system DNS
 
