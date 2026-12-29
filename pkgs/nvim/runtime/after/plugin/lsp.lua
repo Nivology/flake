@@ -1,15 +1,6 @@
 vim.api.nvim_create_autocmd("BufEnter", {
   once = true,
   callback = function()
-    local debug = false
-    if debug then
-      vim.lsp.log.set_level(vim.log.levels.DEBUG)
-      vim.lsp.log.set_format_func(vim.inspect)
-    else
-      vim.lsp.log.set_level(vim.log.levels.OFF)
-    end
-
-    -- LSP setup for servers configured in lsp/*
     local function default_capabilities()
       return vim.tbl_deep_extend("force", vim.lsp.protocol.make_client_capabilities(), {
         textDocument = {
