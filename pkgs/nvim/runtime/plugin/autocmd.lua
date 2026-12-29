@@ -21,7 +21,7 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Remove comment leader on <Enter>, 'o' and 'O'",
   group = augroup("formatoptions"),
   callback = function()
-    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+    vim.opt_local.formatoptions:remove("cro")
   end,
 })
 

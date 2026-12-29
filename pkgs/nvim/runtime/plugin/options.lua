@@ -23,7 +23,7 @@ vim.opt.signcolumn = "yes"
 vim.opt.complete = { ".^5", "b^5", "t^5", "o^5" }
 vim.opt.completeopt = { "fuzzy", "menuone", "popup", "noselect" }
 vim.opt.wildmode = { "noselect", "full" }
-vim.opt.wildignore:append({ "*/.git/*", "*/.direnv/*" })
+vim.opt.wildignore:append("*/.git/*,*/.direnv/*")
 vim.opt.showmode = false
 vim.opt.winborder = "rounded"
 vim.opt.pumborder = "rounded"
